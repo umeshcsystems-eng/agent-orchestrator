@@ -1,6 +1,5 @@
 """End-to-end tests of the compiled graph on the Ridgeway fixture."""
-import pytest
-
+from orchestrator.routing import MAX_REPLANS
 from orchestrator import fake_tools
 from orchestrator.fake_tools import ToolError
 from orchestrator.graph import build_graph
@@ -34,13 +33,17 @@ def test_no_job_id_lists_jobs_without_replanning():
     assert [o["tool"] for o in out["observations"]] == ["list_open_jobs"]
 
 
-@pytest.mark.skip(reason="TODO(you): STEP-01 task 3, remove this line when written")
 def test_repeated_failures_escalate(monkeypatch):
-    """If every tool keeps failing, the agent must stop and escalate, not loop forever.
+    """If every tool keeps failing, the agent must stop and escalate, not loop forever."""
+    def always_fails():
+        raise ToolError("ERP connection timed out")
 
-    Hint: make list_open_jobs always raise ToolError with
-        monkeypatch.setitem(fake_tools.TOOLS, "list_open_jobs", <a function that raises>)
-    then run a goal with an unknown job id and assert on:
-        status, replans (== MAX_REPLANS) and "ESCALATED" in final_answer.
-    """
-    ...
+    # Simulate an ERP outage: the fallback tool now always fails.
+    monkeypatch.setitem(fake_tools.TOOLS, "list_open_jobs", always_fails)
+
+    out = run("Status of J-99999?")
+
+    assert out["status"] == "escalated"
+    assert out["replans"] == MAX_REPLANS
+    assert "ESCALATED" in out["final_answer"]
+    

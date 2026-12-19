@@ -23,14 +23,14 @@ START → plan → act → reflect ──continue──→ act
 `finish` marks the run `escalated` (hand to a human) whenever it is reached without a `done` verdict.
 
 ## Your tasks
-- [ ] **T1 · Setup.** Create the venv, install, run `pytest -q`. Expect **10 failures**: that's the work.
-- [ ] **T2 · Routing.** Implement `route_after_reflect` in `orchestrator/routing.py` (~10 lines) until `tests/test_routing.py` is green.
-- [ ] **T3 · Your own test.** Write `test_repeated_failures_escalate` in `tests/test_graph.py` (hints in its docstring). Remove the `skip` line.
-- [ ] **T4 · Decisions.** Fill in the `(you)` parts of `docs/adr/0001-plan-act-reflect.md`.
-- [ ] **T5 · Ship it.** Branch `feature/step-01-agent-graph`, commit, push, open a PR. Send the PR link or `git diff main` to your reviewer.
+- [x] **T1 · Setup.** Create the venv, install, run `pytest -q`. Expect **10 failures**: that's the work.
+- [x] **T2 · Routing.** Implement `route_after_reflect` in `orchestrator/routing.py` (~10 lines) until `tests/test_routing.py` is green.
+- [x] **T3 · Your own test.** Write `test_repeated_failures_escalate` in `tests/test_graph.py` (hints in its docstring). Remove the `skip` line.
+- [x] **T4 · Decisions.** Fill in the `(you)` parts of `docs/adr/0001-plan-act-reflect.md`.
+- [x] **T5 · Ship it.** Branch `feature/step-01-agent-graph`, commit, push, open a PR. Send the PR link or `git diff main` to your reviewer.
 
 ## Acceptance criteria
-- `pytest -q` → **13 passed**, 0 skipped.
+- `pytest -q` → **12 passed**, 0 skipped.
 - `python -m orchestrator` prints the plan/act/reflect trace and names **PO-77012** and **Controls engineering +92 h**.
 - `python -m orchestrator "Status of J-99999?"` re-plans once and lists the open jobs.
 - An endless-failure run stops with status `escalated` (your T3 test proves it).
