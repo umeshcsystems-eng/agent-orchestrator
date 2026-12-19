@@ -1,0 +1,85 @@
+{
+  "_note": "Synthetic data for Ridgeway Automation Co., a fictional custom-machine builder. Modeled on the kind of data a shop like SDC Automation produces. Not real company data.",
+  "as_of": "2026-12-19",
+  "jobs": [
+    {
+      "job_id": "J-26041",
+      "title": "Robotic weld cell, 2-station",
+      "customer": "Lakeshore Axle Co.",
+      "stage": "Assembly",
+      "ship_date": "2027-01-22",
+      "fat_date": "2027-01-15",
+      "contract_value_usd": 684000,
+      "percent_complete": 0.62,
+      "budget_hours": 2400,
+      "actual_hours": 1980,
+      "project_manager": "D. Okafor"
+    },
+    {
+      "job_id": "J-26038",
+      "title": "Servo press-fit station",
+      "customer": "Brennan Medical Devices",
+      "stage": "Controls integration",
+      "ship_date": "2027-01-08",
+      "fat_date": "2027-01-04",
+      "contract_value_usd": 312000,
+      "percent_complete": 0.88,
+      "budget_hours": 1350,
+      "actual_hours": 1190,
+      "project_manager": "R. Castillo"
+    },
+    {
+      "job_id": "J-26045",
+      "title": "Vision inspection conveyor",
+      "customer": "Northfield Packaging",
+      "stage": "Mechanical design",
+      "ship_date": "2027-03-12",
+      "fat_date": "2027-03-03",
+      "contract_value_usd": 441000,
+      "percent_complete": 0.21,
+      "budget_hours": 1900,
+      "actual_hours": 360,
+      "project_manager": "D. Okafor"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_id": "PO-77012",
+      "job_id": "J-26041",
+      "supplier": "Kestrel Motion Supply",
+      "item": "Servo motor + drive kit (x4)",
+      "amount_usd": 38400,
+      "promised_date": "2026-12-12",
+      "revised_date": "2027-01-08",
+      "status": "open"
+    },
+    {
+      "po_id": "PO-77019",
+      "job_id": "J-26041",
+      "supplier": "Summit Guarding Systems",
+      "item": "Perimeter guarding panels",
+      "amount_usd": 12950,
+      "promised_date": "2026-12-22",
+      "revised_date": "2026-12-22",
+      "status": "open"
+    },
+    {
+      "po_id": "PO-77004",
+      "job_id": "J-26038",
+      "supplier": "Halvorsen Pneumatics",
+      "item": "Valve manifold assembly",
+      "amount_usd": 6200,
+      "promised_date": "2026-12-05",
+      "revised_date": "2026-12-05",
+      "status": "received"
+    }
+  ],
+  "labor_by_department": [
+    {"job_id": "J-26041", "department": "Mechanical design", "budget_hours": 520, "actual_hours": 505},
+    {"job_id": "J-26041", "department": "Controls engineering", "budget_hours": 610, "actual_hours": 702},
+    {"job_id": "J-26041", "department": "Fabrication", "budget_hours": 540, "actual_hours": 433},
+    {"job_id": "J-26041", "department": "Assembly", "budget_hours": 730, "actual_hours": 340},
+    {"job_id": "J-26038", "department": "Controls engineering", "budget_hours": 420, "actual_hours": 455},
+    {"job_id": "J-26045", "department": "Mechanical design", "budget_hours": 480, "actual_hours": 360}
+  ]
+}
