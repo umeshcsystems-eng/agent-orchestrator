@@ -1,5 +1,4 @@
 """End-to-end tests of the compiled graph on the Ridgeway fixture."""
-import pytest
 from orchestrator.routing import MAX_REPLANS
 from orchestrator import fake_tools
 from orchestrator.fake_tools import ToolError
@@ -47,3 +46,4 @@ def test_repeated_failures_escalate(monkeypatch):
     assert out["status"] == "escalated"
     assert out["replans"] == MAX_REPLANS
     assert "ESCALATED" in out["final_answer"]
+    
